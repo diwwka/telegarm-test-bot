@@ -1,0 +1,102 @@
+test_name: "Основи Python"
+time_limit: 900
+questions:
+  - id: 1
+    question: "Яке розширення мають файли Python?"
+    options: [".py", ".pt", ".python", ".pyt"]
+    answer: 0
+
+  - id: 2
+    question: "Який оператор використовується для виводу тексту в Python?"
+    options: ["echo", "console.log", "print", "write"]
+    answer: 2
+
+  - id: 3
+    question: "Як оголосити змінну x зі значенням 5?"
+    options: ["int x = 5", "x = 5", "var x = 5", "x := 5"]
+    answer: 1
+
+  - id: 4
+    question: "Який тип даних у значення True?"
+    options: ["str", "int", "bool", "float"]
+    answer: 2
+
+  - id: 5
+    question: "Як починається цикл for у Python?"
+    options: ["for i in range(10):", "for (i=0; i<10; i++)", "foreach i in 10:", "loop i to 10:"]
+    answer: 0
+
+  - id: 6
+    question: "Як оголосити функцію в Python?"
+    options: ["function myFunc():", "def myFunc():", "func myFunc():", "define myFunc():"]
+    answer: 1
+
+  - id: 7
+    question: "Який символ використовується для коментарів в Python?"
+    options: ["//", "/*", "#", "--"]
+    answer: 2
+
+  - id: 8
+    question: "Що повертає функція len('hello')?"
+    options: ["4", "5", "6", "hello"]
+    answer: 1
+
+  - id: 9
+    question: "Який з цих типів є незмінним (immutable)?"
+    options: ["list", "dict", "tuple", "set"]
+    answer: 2
+
+  - id: 10
+    question: "Як створити порожній список?"
+    options: ["list = {}", "list = []", "list = ()", "list = <>"]
+    answer: 1
+
+  - id: 11
+    question: "Що означає 'None' в Python?"
+    options: ["0", "False", "Пустий рядок", "Відсутність значення"]
+    answer: 3
+
+  - id: 12
+    question: "Який оператор використовується для піднесення до степеня?"
+    options: ["^", "**", "^^", "pow"]
+    answer: 1
+
+  - id: 13
+    question: "Як перевірити тип змінної x?"
+    options: ["typeof(x)", "x.type()", "type(x)", "gettype(x)"]
+    answer: 2
+
+  - id: 14
+    question: "Що виведе print(10 // 3)?"
+    options: ["3.33", "3", "4", "1"]
+    answer: 1
+
+  - id: 15
+    question: "Як додати елемент до списку?"
+    options: ["list.add()", "list.push()", "list.append()", "list.insert()"]
+    answer: 2
+
+  - id: 16
+    question: "Що таке словник (dict) у Python?"
+    options: ["Список чисел", "Колекція пар ключ-значення", "Рядок символів", "Тип числа"]
+    answer: 1
+
+  - id: 17
+    question: "Який метод перетворює рядок у верхній регістр?"
+    options: ["str.upper()", "str.toUpper()", "str.capitalize()", "str.big()"]
+    answer: 0
+
+  - id: 18
+    question: "Що означає 'import' в Python?"
+    options: ["Виводить дані", "Підключає модуль", "Створює функцію", "Видаляє змінну"]
+    answer: 1
+
+  - id: 19
+    question: "Як називається функція яка викликає сама себе?"
+    options: ["Ітеративна", "Рекурсивна", "Анонімна", "Лямбда"]
+    answer: 1
+
+  - id: 20
+    question: "Що виведе print(type([]))"
+    options: ["<class 'dict'>", "<class 'tuple'>", "<class 'list'>", "<class 'set'>"]
+    answer: 2

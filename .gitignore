@@ -1,0 +1,16 @@
+# Віртуальне середовище
+venv/
+
+# База даних
+bot_database.db
+
+# Токен та секрети
+.env
+
+# Python кеш
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
