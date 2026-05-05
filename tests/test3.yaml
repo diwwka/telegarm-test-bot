@@ -1,0 +1,104 @@
+test_name: "Основи комп'ютерних мереж"
+time_limit: 900
+questions:
+  - id: 1
+    question: "Що означає абревіатура IP?"
+    options: ["Internet Protocol", "Internal Process", "Input Port", "Interface Package"]
+    answer: 0
+
+  - id: 2
+    question: "Який порт використовує протокол HTTP?"
+    options: ["21", "443", "80", "25"]
+    answer: 2
+
+  - id: 3
+    question: "Скільки біт у IPv4 адресі?"
+    options: ["16", "32", "64", "128"]
+    answer: 1
+
+  - id: 4
+    question: "Що таке MAC адреса?"
+    options: ["IP адреса пристрою", "Унікальна фізична адреса мережевої карти", "Адреса сервера", "Тип протоколу"]
+    answer: 1
+
+  - id: 5
+    question: "Який протокол забезпечує надійну передачу даних?"
+    options: ["UDP", "IP", "TCP", "HTTP"]
+    answer: 2
+
+  - id: 6
+    question: "Що означає DNS?"
+    options: ["Data Network System", "Domain Name System", "Digital Network Service", "Dynamic Name Server"]
+    answer: 1
+
+  - id: 7
+    question: "Який рівень моделі OSI відповідає за маршрутизацію?"
+    options: ["Канальний", "Транспортний", "Мережевий", "Фізичний"]
+    answer: 2
+
+  - id: 8
+    question: "Що таке підмережа (subnet)?"
+    options: ["Окремий комп'ютер", "Логічний поділ мережі", "Тип кабелю", "Протокол передачі"]
+    answer: 1
+
+  - id: 9
+    question: "Який протокол використовується для відправки електронної пошти?"
+    options: ["FTP", "HTTP", "SMTP", "POP3"]
+    answer: 2
+
+  - id: 10
+    question: "Що таке firewall?"
+    options: ["Тип кабелю", "Система захисту мережі", "Протокол шифрування", "Мережевий комутатор"]
+    answer: 1
+
+  - id: 11
+    question: "Який протокол використовує порт 443?"
+    options: ["HTTP", "FTP", "HTTPS", "SSH"]
+    answer: 2
+
+  - id: 12
+    question: "Що означає DHCP?"
+    options: ["Dynamic Host Configuration Protocol", "Data Host Control Protocol", "Digital HTTP Connection Protocol", "Domain Host Configuration Process"]
+    answer: 0
+
+  - id: 13
+    question: "Скільки рівнів має модель OSI?"
+    options: ["4", "5", "6", "7"]
+    answer: 3
+    image: "media/osi.png"
+
+  - id: 14
+    question: "Що таке ping?"
+    options: ["Тип вірусу", "Утиліта перевірки доступності хоста", "Протокол передачі", "Тип маршрутизатора"]
+    answer: 1
+
+  - id: 15
+    question: "Яка маска підмережі використовується за замовчуванням для класу C?"
+    options: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"]
+    answer: 2
+
+  - id: 16
+    question: "Що таке VPN?"
+    options: ["Тип антивірусу", "Віртуальна приватна мережа", "Протокол маршрутизації", "Тип комутатора"]
+    answer: 1
+
+  - id: 17
+    question: "Який пристрій з'єднує різні мережі?"
+    options: ["Хаб", "Комутатор", "Маршрутизатор", "Міст"]
+    answer: 2
+
+  - id: 18
+    question: "Що означає LAN?"
+    options: ["Large Area Network", "Local Area Network", "Linked Access Node", "Light Area Network"]
+    answer: 1
+
+  - id: 19
+    question: "Який протокол використовується для передачі файлів?"
+    options: ["HTTP", "SMTP", "FTP", "DNS"]
+    answer: 2
+
+  - id: 20
+    question: "Що таке топологія мережі?"
+    options: ["Швидкість передачі даних", "Фізичне або логічне розташування вузлів мережі", "Тип протоколу", "Кількість користувачів"]
+    answer: 1
+    image: "media/topology.png"

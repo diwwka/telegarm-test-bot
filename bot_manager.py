@@ -8,7 +8,8 @@ from database import init_db, get_or_create_user, get_or_create_test, save_resul
 # Шляхи до YAML файлів з тестами
 TESTS = {
     "test1": "tests/test1.yaml",
-    "test2": "tests/test2.yaml"
+    "test2": "tests/test2.yaml",
+    "test3": "tests/test3.yaml"
 }
 
 # Словник активних сесій користувачів
@@ -33,6 +34,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
         [InlineKeyboardButton("🐍 Основи Python", callback_data="choose_test1")],
         [InlineKeyboardButton("🧠 Загальна ерудиція", callback_data="choose_test2")],
+        [InlineKeyboardButton("💻 Комп'ютерні мережі", callback_data="choose_test3")],
         [InlineKeyboardButton("📊 Мої результати", callback_data="show_results")]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
@@ -54,7 +56,8 @@ async def choose_test(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """
     keyboard = [
         [InlineKeyboardButton("🐍 Основи Python", callback_data="choose_test1")],
-        [InlineKeyboardButton("🧠 Загальна ерудиція", callback_data="choose_test2")]
+        [InlineKeyboardButton("🧠 Загальна ерудиція", callback_data="choose_test2")],
+        [InlineKeyboardButton("💻 Комп'ютерні мережі", callback_data="choose_test3")]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
 
@@ -111,8 +114,13 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     data = query.data  # дані кнопки яку натиснули
 
     # --- Вибір тесту ---
-    if data in ("choose_test1", "choose_test2"):
-        test_key = "test1" if data == "choose_test1" else "test2"
+    if data in ("choose_test1", "choose_test2", "choose_test3"):
+        if data == "choose_test1":
+            test_key = "test1"
+        elif data == "choose_test2":
+            test_key = "test2"
+        else:
+            test_key = "test3"
         await start_test(chat_id, test_key, query, context)
 
     # --- Відповідь на питання ---
@@ -128,7 +136,8 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif data == "restart":
         keyboard = [
             [InlineKeyboardButton("🐍 Основи Python", callback_data="choose_test1")],
-            [InlineKeyboardButton("🧠 Загальна ерудиція", callback_data="choose_test2")]
+            [InlineKeyboardButton("🧠 Загальна ерудиція", callback_data="choose_test2")],
+            [InlineKeyboardButton("💻 Комп'ютерні мережі", callback_data="choose_test3")]
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
         await query.message.reply_text(
@@ -195,7 +204,7 @@ async def send_question(chat_id: str, message, engine: Engine):
     options_with_index = list(enumerate(question.options))
     random.shuffle(options_with_index)
 
-    # Зберігаємо перемішаний порядок щоб знати правильну відповідь
+    # Зберігаємо перемішаний порядок
     engine.shuffled_options = options_with_index
 
     # Створюємо кнопки для варіантів відповідей
@@ -209,13 +218,29 @@ async def send_question(chat_id: str, message, engine: Engine):
         ])
 
     reply_markup = InlineKeyboardMarkup(keyboard)
-
     progress = engine.get_progress()
-    await message.reply_text(
-        f"📊 {progress}\n\n"
-        f"❓ {question.question}",
-        reply_markup=reply_markup
-    )
+    question_text = f"📊 {progress}\n\n❓ {question.question}"
+
+    # Якщо є зображення — надсилаємо його разом з питанням
+    if question.image:
+        try:
+            with open(question.image, "rb") as photo_file:
+                await message.reply_photo(
+                    photo=photo_file,
+                    caption=question_text,
+                    reply_markup=reply_markup
+                )
+        except Exception as e:
+            print(f"⚠️ Помилка завантаження фото: {e}")
+            await message.reply_text(
+                question_text,
+                reply_markup=reply_markup
+            )
+    else:
+        await message.reply_text(
+            question_text,
+            reply_markup=reply_markup
+        )
 
 # =====================
 # ОБРОБКА ВІДПОВІДІ
